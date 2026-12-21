@@ -1,0 +1,234 @@
+{
+  "id": "330c56ce-e275-4cb0-9a6f-cbfbd5725586",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 100,
+      "pos": [
+        30,
+        760
+      ],
+      "mode": 0,
+      "size": [
+        1100,
+        340
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 3,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "## DongAI 文生图工作流（GPT Image）\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生图」节点的 `model` 下拉框选择模型。`size` 提供与模型对应的分辨率选项（1:1 / 3:2 / 2:3，以及 2K / 4K 等选项）或「自定义尺寸」（在 `size_custom` 填写宽高，如 `1200x1200`）。还可设置 `quality`（画质）、`n`（张数）、`output_format`（PNG / JPG）、`response_format`（b64_json / url）。\n4. 修改提示词后运行，生成的图片会保存到 ComfyUI 输出目录。"
+      ],
+      "widgets_values_named": {
+        "text": "## DongAI 文生图工作流（GPT Image）\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生图」节点的 `model` 下拉框选择模型。`size` 提供与模型对应的分辨率选项（1:1 / 3:2 / 2:3，以及 2K / 4K 等选项）或「自定义尺寸」（在 `size_custom` 填写宽高，如 `1200x1200`）。还可设置 `quality`（画质）、`n`（张数）、`output_format`（PNG / JPG）、`response_format`（b64_json / url）。\n4. 修改提示词后运行，生成的图片会保存到 ComfyUI 输出目录。"
+      },
+      "title": "DongAI 使用说明"
+    },
+    {
+      "id": 1,
+      "pos": [
+        30,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        460,
+        190
+      ],
+      "type": "DongAIKey",
+      "flags": {},
+      "order": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "配置",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIKey"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "https://test.dongai.me",
+        ""
+      ],
+      "widgets_values_named": {
+        "base_url": "https://test.dongai.me",
+        "api_key": ""
+      }
+    },
+    {
+      "id": 2,
+      "pos": [
+        560,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        560,
+        680
+      ],
+      "type": "DongAIGenerate",
+      "flags": {},
+      "order": 1,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIGenerate"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gpt-image-2.6-c",
+        "清晨湖面，一只白鹭掠过薄雾，水彩插画",
+        "1:1 · 1024×1024",
+        "",
+        "auto",
+        1,
+        "PNG",
+        "b64_json"
+      ],
+      "widgets_values_named": {
+        "model": "gpt-image-2.6-c",
+        "prompt": "清晨湖面，一只白鹭掠过薄雾，水彩插画",
+        "size": "1:1 · 1024×1024",
+        "size_custom": "",
+        "quality": "auto",
+        "n": 1,
+        "output_format": "PNG",
+        "response_format": "b64_json"
+      }
+    },
+    {
+      "id": 3,
+      "pos": [
+        1200,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        400,
+        380
+      ],
+      "type": "SaveImage",
+      "flags": {},
+      "order": 2,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "images",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "DongAI/t2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DongAI/t2i"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [
+        60,
+        80
+      ]
+    },
+    "reroutes": null,
+    "ue_links": [],
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

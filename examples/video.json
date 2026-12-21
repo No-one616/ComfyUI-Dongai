@@ -1,0 +1,209 @@
+{
+  "id": "42192580-6a9b-4e20-8ad9-46cda8e13969",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 100,
+      "pos": [
+        30,
+        560
+      ],
+      "mode": 0,
+      "size": [
+        1000,
+        300
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 2,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）。不需要参考素材时直接运行。\n4. 多参考生视频：`reference_images` 填写参考图片 URL，`reference_videos` 填写参考视频 URL，均为一行一个公网 HTTPS 地址。两类可以同时填写；顺序对应提示词中的图片1、图片2… / 视频1、视频2…。Seedance 2.0 系列最多 9 张参考图、3 个参考视频；Seedance 2.5 最多 30 张参考图、10 个参考视频。插件以 `reference_image` / `reference_video` 角色发送素材。\n5. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录。\n"
+      ],
+      "widgets_values_named": {
+        "text": "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）后运行。\n4. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录。"
+      },
+      "title": "DongAI 使用说明"
+    },
+    {
+      "id": 1,
+      "pos": [
+        30,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        460,
+        190
+      ],
+      "type": "DongAIKey",
+      "flags": {},
+      "order": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "配置",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIKey"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "https://test.dongai.me",
+        ""
+      ],
+      "widgets_values_named": {
+        "base_url": "https://test.dongai.me",
+        "api_key": ""
+      }
+    },
+    {
+      "id": 2,
+      "pos": [
+        560,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        560,
+        450
+      ],
+      "type": "DongAIVideo",
+      "flags": {},
+      "order": 1,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "任务 ID",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "视频链接",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "本地路径",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIVideo"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "doubao-seedance-2-0-260128",
+        "清晨湖面，镜头缓慢向前移动，薄雾散开",
+        5,
+        "720p",
+        "adaptive",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "model": "doubao-seedance-2-0-260128",
+        "prompt": "清晨湖面，镜头缓慢向前移动，薄雾散开",
+        "duration": 5,
+        "resolution": "720p",
+        "aspect_ratio": "adaptive",
+        "reference_images": "",
+        "reference_videos": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "DONGAI_CONFIG"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        60,
+        80
+      ]
+    },
+    "reroutes": null,
+    "ue_links": [],
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

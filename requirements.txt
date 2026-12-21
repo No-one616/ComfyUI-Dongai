@@ -1,0 +1,3 @@
+# ComfyUI ships with Pillow and numpy. No extra HTTP libraries are required.
+Pillow>=10
+numpy>=1.24

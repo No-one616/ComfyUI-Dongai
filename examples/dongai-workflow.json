@@ -1,0 +1,1144 @@
+{
+  "id": "ec97839a-bcb9-46a5-aad3-78644380663b",
+  "revision": 0,
+  "last_node_id": 102,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 100,
+      "pos": [
+        40,
+        20
+      ],
+      "mode": 0,
+      "size": [
+        1320,
+        500
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "## DongAI × ComfyUI 使用说明\n\n**先安装插件，再导入工作流**：将插件 ZIP 解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（只刷新浏览器无效）。若节点显示 `UNKNOWN` 或红色，说明插件尚未加载：请在节点搜索确认能看到 `DongAI` 节点；重启后删除旧节点并重新导入本工作流。云端 ComfyUI 需要由平台安装本插件。\n\n1. 选中「DongAI · API 配置」：`base_url` 填 API 地址（测试站 `https://test.dongai.me`，线上 `https://www.dongai.me`），`api_key` 填 DongAI API Key。填写后下方节点会自动刷新模型列表，也可点「刷新模型」或配置节点上的「同步模型列表」。\n2. 模型下拉框来自 DongAI `/v1/models`。**GPT Image 分支**：`size` 选择 1:1 / 3:2 / 2:3 以及 2K/4K 等分辨率或「自定义尺寸」（在 `size_custom` 填写宽高）；`quality` 选择画质；`n` 设置张数；`output_format` 选 PNG / JPG；`response_format` 选 b64_json / url。**Gemini 分支**：`aspect_ratio` 选比例（1:1、16:9、9:16 等），`resolution` 选分辨率（1K / 2K / 4K / 8K）。\n3. **默认只启用「① 文生图（GPT Image）」**。使用其他分支前，先选中该分支的**输出节点**（保存图像节点或视频节点），按 `Ctrl+M`（Mac 为 `Cmd+M`）取消静音，并静音其他分支的输出节点，避免一次运行同时发起多个付费任务。\n4. 「图生图」分支：先在「加载图像」节点上传或选择图片；可把多张图组成 IMAGE 批次，或继续连接 `image_2`～`image_16` 可选输入，总数 1～16 张。GPT Image 与 Gemini 各自有独立的图生图分支，多图按连接顺序作为参考素材。\n5. 「文生视频」和「图生视频」：模型下拉框来自 DongAI；`duration` 为时长（秒，`-1` 表示自动时长），`resolution` 为分辨率（选项随模型更新：2.0 支持 480p/720p/1080p/4k、fast/mini 支持 480p/720p、2.5 支持 480p/720p/1080p），`aspect_ratio` 为画面比例（adaptive / 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9）。两个视频节点都有 `reference_images` 和 `reference_videos`：每行填一个公网 HTTPS URL，可同时提供多张参考图与多个参考视频，顺序对应提示词中的图片1、视频1。Seedance 2.0 系列上限 9 张图 / 3 个视频，2.5 上限 30 张图 / 10 个视频。图生视频的旧 `image_url` 只作首帧入口，必须与参考素材二选一；用参考素材时把 `image_url` 留空。完成后结果显示在业务节点内，MP4 保存到 ComfyUI 输出目录。\n6. 节点可以像普通 ComfyUI 节点一样直接复制：选中节点按 `Ctrl+C` / `Ctrl+V`，或右键复制。分享工作流前请清空 API Key，接收方也需要安装本插件。"
+      ],
+      "widgets_values_named": {
+        "text": "## DongAI × ComfyUI 使用说明\n\n**先安装插件，再导入工作流**：将插件 ZIP 解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（只刷新浏览器无效）。若节点显示 `UNKNOWN` 或红色，说明插件尚未加载：请在节点搜索确认能看到 `DongAI` 节点；重启后删除旧节点并重新导入本工作流。云端 ComfyUI 需要由平台安装本插件。\n\n1. 选中「DongAI · API 配置」：`base_url` 填 API 地址（测试站 `https://test.dongai.me`，线上 `https://www.dongai.me`），`api_key` 填 DongAI API Key。填写后下方节点会自动刷新模型列表，也可点「刷新模型」或配置节点上的「同步模型列表」。\n2. 模型下拉框来自 DongAI `/v1/models`。**GPT Image 分支**：`size` 选择 1:1 / 3:2 / 2:3 以及 2K/4K 等分辨率或「自定义尺寸」（在 `size_custom` 填写宽高）；`quality` 选择画质；`n` 设置张数；`output_format` 选 PNG / JPG；`response_format` 选 b64_json / url。**Gemini 分支**：`aspect_ratio` 选比例（1:1、16:9、9:16 等），`resolution` 选分辨率（1K / 2K / 4K / 8K）。\n3. **默认只启用「① 文生图（GPT Image）」**。使用其他分支前，先选中该分支的**输出节点**（保存图像节点或视频节点），按 `Ctrl+M`（Mac 为 `Cmd+M`）取消静音，并静音其他分支的输出节点，避免一次运行同时发起多个付费任务。\n4. 「图生图」分支：先在「加载图像」节点上传或选择图片，再填写修改提示词与参数。GPT Image 和 Gemini 各自有独立的图生图分支。\n5. 「文生视频」和「图生视频」：模型下拉框来自 DongAI；`duration` 为时长（秒，`-1` 表示自动时长），`resolution` 为分辨率（选项随模型更新：2.0 支持 480p/720p/1080p/4k、fast/mini 支持 480p/720p、2.5 支持 480p/720p/1080p），`aspect_ratio` 为画面比例（adaptive / 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9）。完成后结果保存在 ComfyUI 输出目录，节点内显示任务 ID 和文件路径。图生视频的 `image_url` 必须填公网可访问的 HTTPS 图片地址。\n6. 节点可以像普通 ComfyUI 节点一样直接复制：选中节点按 `Ctrl+C` / `Ctrl+V`，或右键复制。分享工作流前请清空 API Key，接收方也需要安装本插件。"
+      },
+      "title": "DongAI 使用说明"
+    },
+    {
+      "id": 1,
+      "pos": [
+        40,
+        580
+      ],
+      "mode": 0,
+      "size": [
+        460,
+        190
+      ],
+      "type": "DongAIKey",
+      "flags": {},
+      "order": 1,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "配置",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIKey"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "https://test.dongai.me",
+        ""
+      ],
+      "widgets_values_named": {
+        "base_url": "https://test.dongai.me",
+        "api_key": ""
+      }
+    },
+    {
+      "id": 2,
+      "pos": [
+        40,
+        820
+      ],
+      "mode": 0,
+      "size": [
+        560,
+        680
+      ],
+      "type": "DongAIGenerate",
+      "flags": {},
+      "order": 2,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIGenerate"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gpt-image-2.6-c",
+        "清晨湖面，一只白鹭掠过薄雾，水彩插画",
+        "1:1 · 1024×1024",
+        "",
+        "auto",
+        1,
+        "PNG",
+        "b64_json"
+      ],
+      "widgets_values_named": {
+        "model": "gpt-image-2.6-c",
+        "prompt": "清晨湖面，一只白鹭掠过薄雾，水彩插画",
+        "size": "1:1 · 1024×1024",
+        "size_custom": "",
+        "quality": "auto",
+        "n": 1,
+        "output_format": "PNG",
+        "response_format": "b64_json"
+      }
+    },
+    {
+      "id": 3,
+      "pos": [
+        660,
+        820
+      ],
+      "mode": 0,
+      "size": [
+        400,
+        380
+      ],
+      "type": "SaveImage",
+      "flags": {},
+      "order": 3,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "images",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "DongAI/t2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DongAI/t2i"
+      }
+    },
+    {
+      "id": 4,
+      "pos": [
+        1140,
+        820
+      ],
+      "mode": 0,
+      "size": [
+        540,
+        520
+      ],
+      "type": "DongAIGeminiGenerate",
+      "flags": {},
+      "order": 4,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIGeminiGenerate"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gemini-nano-banana-3",
+        "夕阳下霓虹闪烁的未来城市天际线",
+        "16:9",
+        "1K"
+      ],
+      "widgets_values_named": {
+        "model": "gemini-nano-banana-3",
+        "prompt": "夕阳下霓虹闪烁的未来城市天际线",
+        "aspect_ratio": "16:9",
+        "resolution": "1K"
+      }
+    },
+    {
+      "id": 5,
+      "pos": [
+        1740,
+        820
+      ],
+      "mode": 2,
+      "size": [
+        400,
+        380
+      ],
+      "type": "SaveImage",
+      "flags": {},
+      "order": 5,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "images",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 10
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "DongAI/gemini"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DongAI/gemini"
+      }
+    },
+    {
+      "id": 10,
+      "pos": [
+        40,
+        1660
+      ],
+      "mode": 0,
+      "size": [
+        360,
+        420
+      ],
+      "type": "LoadImage",
+      "flags": {},
+      "order": 6,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            6
+          ]
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "MASK",
+          "type": "MASK",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 11,
+      "pos": [
+        460,
+        1660
+      ],
+      "mode": 0,
+      "size": [
+        560,
+        620
+      ],
+      "type": "DongAIEdit",
+      "flags": {},
+      "order": 7,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 2
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIEdit"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gpt-image-2.6-c",
+        "把背景换成秋季森林，保留主体与光线",
+        "1:1 · 1024×1024",
+        "",
+        "auto",
+        1,
+        "PNG",
+        "b64_json"
+      ],
+      "widgets_values_named": {
+        "model": "gpt-image-2.6-c",
+        "prompt": "把背景换成秋季森林，保留主体与光线",
+        "size": "1:1 · 1024×1024",
+        "size_custom": "",
+        "quality": "auto",
+        "n": 1,
+        "output_format": "PNG",
+        "response_format": "b64_json"
+      }
+    },
+    {
+      "id": 12,
+      "pos": [
+        1080,
+        1660
+      ],
+      "mode": 2,
+      "size": [
+        400,
+        380
+      ],
+      "type": "SaveImage",
+      "flags": {},
+      "order": 8,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "images",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "DongAI/i2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DongAI/i2i"
+      }
+    },
+    {
+      "id": 16,
+      "pos": [
+        1620,
+        1660
+      ],
+      "mode": 0,
+      "size": [
+        360,
+        420
+      ],
+      "type": "LoadImage",
+      "flags": {},
+      "order": 9,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            11
+          ]
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "MASK",
+          "type": "MASK",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 14,
+      "pos": [
+        2040,
+        1660
+      ],
+      "mode": 0,
+      "size": [
+        540,
+        520
+      ],
+      "type": "DongAIGeminiEdit",
+      "flags": {},
+      "order": 10,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 9
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "image",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIGeminiEdit"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gemini-nano-banana-3",
+        "把背景换成秋季森林，保留主体与光线",
+        "1:1",
+        "1K"
+      ],
+      "widgets_values_named": {
+        "model": "gemini-nano-banana-3",
+        "prompt": "把背景换成秋季森林，保留主体与光线",
+        "aspect_ratio": "1:1",
+        "resolution": "1K"
+      }
+    },
+    {
+      "id": 15,
+      "pos": [
+        2640,
+        1660
+      ],
+      "mode": 2,
+      "size": [
+        400,
+        380
+      ],
+      "type": "SaveImage",
+      "flags": {},
+      "order": 11,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "images",
+          "type": "IMAGE",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 12
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "DongAI/gemini_i2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DongAI/gemini_i2i"
+      }
+    },
+    {
+      "id": 20,
+      "pos": [
+        40,
+        2520
+      ],
+      "mode": 2,
+      "size": [
+        560,
+        450
+      ],
+      "type": "DongAIVideo",
+      "flags": {},
+      "order": 12,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "任务 ID",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "视频链接",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "本地路径",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIVideo"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "doubao-seedance-2-0-260128",
+        "清晨湖面，镜头缓慢向前移动，薄雾散开",
+        5,
+        "720p",
+        "adaptive",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "model": "doubao-seedance-2-0-260128",
+        "prompt": "清晨湖面，镜头缓慢向前移动，薄雾散开",
+        "duration": 5,
+        "resolution": "720p",
+        "aspect_ratio": "adaptive",
+        "reference_images": "",
+        "reference_videos": ""
+      }
+    },
+    {
+      "id": 101,
+      "pos": [
+        640,
+        2520
+      ],
+      "mode": 0,
+      "size": [
+        480,
+        300
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 13,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "**⑤ 文生视频**\n\n选中本节点按 `Ctrl+M`（Mac `Cmd+M`）取消静音后运行。修改提示词并点击业务节点上的「刷新模型」选择模型；`duration` 设置时长（-1 为自动时长），`resolution` 选择分辨率（选项随模型变化），`aspect_ratio` 选择画面比例。要使用多参考素材，在 `reference_images`、`reference_videos` 中每行填写一个公网 HTTPS URL；两类可同时使用，顺序对应提示词中的图片1、视频1。Seedance 2.0 系列上限 9 张图 / 3 个视频，2.5 上限 30 张图 / 10 个视频。结果会显示在业务节点内，MP4 保存到 ComfyUI 输出目录。"
+      ],
+      "widgets_values_named": {
+        "text": "**⑤ 文生视频**\n\n选中本节点按 `Ctrl+M`（Mac `Cmd+M`）取消静音后运行。修改提示词并点击业务节点上的「刷新模型」选择模型；`duration` 设置时长（-1 为自动时长），`resolution` 选择分辨率（选项随模型变化），`aspect_ratio` 选择画面比例。结果会显示在业务节点内，MP4 保存到 ComfyUI 输出目录。"
+      },
+      "title": "DongAI 使用说明"
+    },
+    {
+      "id": 30,
+      "pos": [
+        1200,
+        2520
+      ],
+      "mode": 2,
+      "size": [
+        560,
+        510
+      ],
+      "type": "DongAIAnimate",
+      "flags": {},
+      "order": 14,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "任务 ID",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "视频链接",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        },
+        {
+          "dir": null,
+          "pos": null,
+          "name": "本地路径",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIAnimate"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "doubao-seedance-2-0-260128",
+        "让人物缓慢转头看向镜头，保持原有光线与背景",
+        5,
+        "720p",
+        "adaptive",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "model": "doubao-seedance-2-0-260128",
+        "prompt": "让人物缓慢转头看向镜头，保持原有光线与背景",
+        "duration": 5,
+        "resolution": "720p",
+        "aspect_ratio": "adaptive",
+        "image_url": "",
+        "reference_images": "",
+        "reference_videos": ""
+      }
+    },
+    {
+      "id": 102,
+      "pos": [
+        1820,
+        2520
+      ],
+      "mode": 0,
+      "size": [
+        520,
+        360
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 15,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "**⑥ 图生视频**\n\n选中本节点按 `Ctrl+M`（Mac `Cmd+M`）取消静音后运行。`image_url` 仍是单张首帧入口：填写公网 HTTPS 图片地址即可沿用旧的首帧生成方式。要改用多张参考图或多个参考视频，请把 `image_url` 留空，在 `reference_images`、`reference_videos` 中每行填写一个公网 HTTPS URL；两类可同时使用，顺序对应提示词中的图片1、视频1。首帧不能和参考素材混用，接口不接收本地图片或视频文件。`duration`（-1 自动时长）、`resolution`（分辨率）与 `aspect_ratio`（画面比例）按需设置。"
+      ],
+      "widgets_values_named": {
+        "text": "**⑥ 图生视频**\n\n选中本节点按 `Ctrl+M`（Mac `Cmd+M`）取消静音后运行。在 `image_url` 填写原始上传图片的公网 HTTPS 地址，设置 `duration`（-1 自动时长）、`resolution`（分辨率）与 `aspect_ratio`（画面比例），修改提示词并刷新选择模型。接口要求参考图为公网 URL，不直接接收本地图片文件。"
+      },
+      "title": "DongAI 使用说明"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      2,
+      1,
+      0,
+      11,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      3,
+      1,
+      0,
+      20,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      4,
+      1,
+      0,
+      30,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      5,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      10,
+      0,
+      11,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      1,
+      0,
+      4,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      9,
+      1,
+      0,
+      14,
+      0,
+      "DONGAI_CONFIG"
+    ],
+    [
+      10,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      16,
+      0,
+      14,
+      1,
+      "IMAGE"
+    ],
+    [
+      12,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "color": "#366577",
+      "flags": {},
+      "title": "① 文生图 · GPT Image · 默认启用",
+      "bounding": [
+        20,
+        740,
+        1060,
+        800
+      ]
+    },
+    {
+      "id": 2,
+      "color": "#356b62",
+      "flags": {},
+      "title": "② Gemini 文生图 · 默认静音",
+      "bounding": [
+        1120,
+        740,
+        1040,
+        620
+      ]
+    },
+    {
+      "id": 3,
+      "color": "#7b6a38",
+      "flags": {},
+      "title": "③ 图生图 · GPT Image · 默认静音",
+      "bounding": [
+        20,
+        1580,
+        1500,
+        800
+      ]
+    },
+    {
+      "id": 4,
+      "color": "#6b3978",
+      "flags": {},
+      "title": "④ Gemini 图生图 · 默认静音",
+      "bounding": [
+        1600,
+        1580,
+        1480,
+        660
+      ]
+    },
+    {
+      "id": 5,
+      "color": "#555555",
+      "flags": {},
+      "title": "⑤ 文生视频 · 默认静音",
+      "bounding": [
+        20,
+        2440,
+        1120,
+        620
+      ]
+    },
+    {
+      "id": 6,
+      "color": "#6b3978",
+      "flags": {},
+      "title": "⑥ 图生视频 · 默认静音",
+      "bounding": [
+        1180,
+        2440,
+        1200,
+        700
+      ]
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.3,
+      "offset": [
+        30,
+        30
+      ]
+    },
+    "reroutes": null,
+    "ue_links": [],
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

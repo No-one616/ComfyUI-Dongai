@@ -1,0 +1,173 @@
+{
+  "id": "537bd4d6-7e6e-44b1-b530-380d002a3e29",
+  "revision": 0,
+  "last_node_id": 100,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 100,
+      "pos": [
+        30,
+        500
+      ],
+      "mode": 0,
+      "size": [
+        1000,
+        300
+      ],
+      "type": "MarkdownNote",
+      "flags": {},
+      "order": 2,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认 `https://test.dongai.me`，线上为 `https://www.dongai.me`）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
+      ],
+      "widgets_values_named": {
+        "text": "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认 `https://test.dongai.me`，线上为 `https://www.dongai.me`）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
+      },
+      "title": "DongAI 使用说明"
+    },
+    {
+      "id": 1,
+      "pos": [
+        30,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        460,
+        190
+      ],
+      "type": "DongAIKey",
+      "flags": {},
+      "order": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "配置",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIKey"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "https://test.dongai.me",
+        ""
+      ],
+      "widgets_values_named": {
+        "base_url": "https://test.dongai.me",
+        "api_key": ""
+      }
+    },
+    {
+      "id": 2,
+      "pos": [
+        540,
+        40
+      ],
+      "mode": 0,
+      "size": [
+        500,
+        390
+      ],
+      "type": "DongAIChat",
+      "flags": {},
+      "order": 1,
+      "inputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "config",
+          "type": "DONGAI_CONFIG",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "dir": null,
+          "pos": null,
+          "name": "text",
+          "type": "STRING",
+          "label": null,
+          "shape": null,
+          "locked": null,
+          "color_on": null,
+          "color_off": null,
+          "removable": null,
+          "nameLocked": null,
+          "slot_index": null,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DongAIChat"
+      },
+      "showAdvanced": null,
+      "widgets_values": [
+        "gpt-6.2-sol",
+        "用一句话描述春天的湖面",
+        0.7,
+        4096
+      ],
+      "widgets_values_named": {
+        "model": "gpt-6.2-sol",
+        "prompt": "用一句话描述春天的湖面",
+        "temperature": 0.7,
+        "max_tokens": 4096
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "DONGAI_CONFIG"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        60,
+        80
+      ]
+    },
+    "reroutes": null,
+    "ue_links": [],
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
