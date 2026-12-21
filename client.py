@@ -14,7 +14,7 @@ import time
 import uuid
 from urllib.parse import quote, urlsplit
 
-_DEFAULT_BASE = 'https://test.dongai.me'
+_DEFAULT_BASE = 'https://www.dongai.me'
 _CACHE = {}
 _VIDEO_TIMEOUT = 900
 _MEDIA_LIMIT = 512 * 1024 * 1024
@@ -53,7 +53,7 @@ def _is_video(name):
 
 def _validate_base(base_url):
     if not isinstance(base_url, str) or not base_url.strip():
-        raise RuntimeError('请填写 DongAI API 地址，例如 https://test.dongai.me')
+        raise RuntimeError('请填写 DongAI API 地址，例如 https://www.dongai.me')
     value = base_url.strip().rstrip('/')
     parts = urlsplit(value)
     host = (parts.hostname or '').lower()
@@ -61,7 +61,7 @@ def _validate_base(base_url):
             or parts.username is not None or parts.password is not None
             or parts.path not in ('', '/') or parts.query or parts.fragment
             or parts.port not in (None, 443)):
-        raise RuntimeError('API 地址必须是 https://test.dongai.me 形式的 DongAI 地址')
+        raise RuntimeError('API 地址必须是 https://www.dongai.me 形式的 DongAI 地址')
     if host != 'dongai.me' and not host.endswith('.dongai.me'):
         raise RuntimeError('API 地址必须属于 dongai.me 域名')
     return value, host, 443

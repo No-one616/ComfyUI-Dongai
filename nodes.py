@@ -100,8 +100,8 @@ class Key(Base):
     def INPUT_TYPES(cls):
         return {'required': {
             'base_url': ('STRING', {
-                'default': 'https://test.dongai.me',
-                'tooltip': 'DongAI API 地址，例如 https://test.dongai.me 或 https://www.dongai.me',
+                'default': 'https://www.dongai.me',
+                'tooltip': 'DongAI API 地址，默认正式站 https://www.dongai.me；测试站为 https://test.dongai.me',
             }),
             'api_key': ('STRING', {
                 'default': '',

@@ -71,11 +71,11 @@
       },
       "showAdvanced": null,
       "widgets_values": [
-        "https://test.dongai.me",
+        "https://www.dongai.me",
         ""
       ],
       "widgets_values_named": {
-        "base_url": "https://test.dongai.me",
+        "base_url": "https://www.dongai.me",
         "api_key": ""
       }
     },

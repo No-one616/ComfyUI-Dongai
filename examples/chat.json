@@ -25,10 +25,10 @@
       },
       "showAdvanced": null,
       "widgets_values": [
-        "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认 `https://test.dongai.me`，线上为 `https://www.dongai.me`）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
+        "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认正式站 `https://www.dongai.me`；测试环境可手动改为测试站地址）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
       ],
       "widgets_values_named": {
-        "text": "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认 `https://test.dongai.me`，线上为 `https://www.dongai.me`）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
+        "text": "## DongAI 对话工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件，解压到 `ComfyUI/custom_nodes/` 后**完全重启 ComfyUI**（若节点显示 UNKNOWN 说明插件未加载）。\n2. 在「DongAI · API 配置」填写 `base_url`（默认正式站 `https://www.dongai.me`；测试环境可手动改为测试站地址）和 `api_key`。填写后下方节点会自动加载模型列表。\n3. 在「DongAI · 对话」的 `model` 下拉框选择模型，修改提示词，并按需调整 `temperature`、`max_tokens` 后运行。"
       },
       "title": "DongAI 使用说明"
     },
@@ -71,11 +71,11 @@
       },
       "showAdvanced": null,
       "widgets_values": [
-        "https://test.dongai.me",
+        "https://www.dongai.me",
         ""
       ],
       "widgets_values_named": {
-        "base_url": "https://test.dongai.me",
+        "base_url": "https://www.dongai.me",
         "api_key": ""
       }
     },

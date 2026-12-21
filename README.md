@@ -1,6 +1,6 @@
-# ComfyUI-DongAI · 桌面测试版
+# ComfyUI-DongAI · 桌面正式版
 
-默认连接 https://test.dongai.me ，可在工作流的 API 配置节点中修改为 DongAI 的其他 API 地址（仅允许 dongai.me 域名）。模型列表和模型能力均从 DongAI 的 `/v1/models` 实时获取。模型调用可能扣费，请先确认价格与余额。
+默认连接正式站 https://www.dongai.me （当前正式站运行 new-api `v1.0.0-rc.50`），可在工作流的 API 配置节点中修改为 DongAI 的其他 API 地址（仅允许 dongai.me 域名）。模型列表和模型能力均从 DongAI 的 `/v1/models` 实时获取。模型调用可能扣费，请先确认价格与余额。
 
 ## 如何获取 API 地址和创建 API Key
 
@@ -12,7 +12,7 @@
 
 ![API 地址](images/api-address.png)
 
-- 在 ComfyUI 插件的「DongAI · API 配置」节点中，`base_url` 填写 `https://www.dongai.me`。测试环境请填写 `https://test.dongai.me`。
+- 在 ComfyUI 插件的「DongAI · API 配置」节点中，`base_url` 默认已填正式站 `https://www.dongai.me`。测试环境可手动改为 `https://test.dongai.me`，但必须使用测试站签发的 API Key，且测试站旧定制版不保证支持全部多参考功能。
 - 使用其他 OpenAI 兼容客户端/SDK 时，Base URL 通常填写 `https://www.dongai.me/v1`。
 
 ### 2. 创建 API Key
@@ -41,7 +41,7 @@
    - 综合工作流默认只启用「文生图 · GPT Image」分支。使用其他分支前，选中对应分支的**输出节点**（保存图像节点或视频节点），按 `Ctrl+M`（Mac 为 `Cmd+M`）取消静音，并静音不需要的分支，避免一次运行同时发起多个付费任务。
    - 图生图分支请先在「加载图像」节点上传或选择图片。支持把多张图组成 IMAGE 批次，或连接额外的 `image_2`～`image_16` 可选输入，总数 1～16 张。图生视频分支的 `image_url` 仍是首帧入口，需填写公网 HTTPS 图片链接；多参考素材改填 `reference_images` / `reference_videos`，此时将 `image_url` 留空。
    - 导入后的节点可以像普通 ComfyUI 节点一样直接复制：选中节点按 `Ctrl+C` / `Ctrl+V`，或右键复制，无需重新从菜单添加。
-4. 选中「DongAI · API 配置」节点，填写 API 地址（默认 `https://test.dongai.me`，线上为 `https://www.dongai.me`）和 API Key。API Key 会保存在工作流 JSON 中，请勿分享包含密钥的工作流、截图或日志。
+4. 选中「DongAI · API 配置」节点，填写 API Key；API 地址默认已是正式站 `https://www.dongai.me`。API Key 会保存在工作流 JSON 中，请勿分享包含密钥的工作流、截图或日志。
 5. 选中业务节点，模型下拉框会优先显示 DongAI 的 `/v1/models` 实时模型列表，同时在刷新前内置常用模型作为兜底。填写或修改 API Key 后，已连接的业务节点会自动刷新模型列表，也可以点击「刷新模型」或配置节点上的「同步模型列表」。节点下方会显示模型加载状态或错误原因。模型列表按节点类型过滤：对话、GPT Image 文生图/图生图、Gemini 文生图/图生图、文生视频/图生视频。
 6. 节点参数按模型类型提供：
    - 对话：`temperature`（默认 0.7）、`max_tokens`（默认 4096）。
@@ -55,7 +55,7 @@
 
 这说明该 API Key 的 `/v1/models` 返回值里没有插件识别为视频的模型（名称含 `seedance`，或以 `sora`、`veo` 开头），并不表示插件不支持豆包视频模型。按顺序检查：
 
-1. **地址与站点**：插件默认指向测试站 `https://test.dongai.me`，正式站是 `https://www.dongai.me`。测试站目前未配置豆包视频模型；`api_key` 也必须来自 `base_url` 指向的站点。
+1. **地址与站点**：插件默认指向正式站 `https://www.dongai.me`（new-api `v1.0.0-rc.50`）。如果手动改成了测试站 `https://test.dongai.me`，请确认该测试站已配置视频模型且版本支持多参考协议；`api_key` 必须来自 `base_url` 指向的同一站点。
 2. **密钥分组与模型限制**：`/v1/models` 只返回密钥分组可用、且在密钥允许列表内的模型。正式站当前 `doubao-seedance-*` 模型只开放给 `default` 分组，而正式站的自动分组设置没有包含 `default`，所以分组为 `auto` 的密钥拿不到豆包视频模型。到控制台「API 密钥」把该密钥的分组改为 `default`（或让管理员把 `default` 加入自动分组，或把视频模型开放给已在自动分组中的分组）；如果密钥设置了模型限制，也要把视频模型加入允许列表。保存后回到插件点「刷新模型」。
 3. **查看实际返回**：运行「DongAI · 模型列表」节点或查看业务节点底部的「模型状态」，确认该密钥实际拿到了哪些模型。若返回列表里已有 `doubao-seedance-*`，但视频节点仍为空，请换用最新插件 ZIP 并完全重启 ComfyUI。
 4. 模型列表缓存 5 分钟；修改分组后如仍为空，点击「刷新模型」强制刷新。
