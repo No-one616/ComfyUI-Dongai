@@ -24,8 +24,15 @@ VIDEO_MODELS = [
 ]
 
 SIZE_LABELS = [
-    '自动', '1:1 · 1024×1024', '3:2 · 1536×1024', '2:3 · 1024×1536',
-    '1:1 · 2048×2048', '16:9 · 2048×1152', '16:9 · 3840×2160', '9:16 · 2160×3840',
+    '自动',
+    '1:1 · 1024×1024',
+    '3:2 · 1536×1024', '2:3 · 1024×1536',
+    '4:3 · 1536×1152', '3:4 · 1152×1536',
+    '5:4 · 1600×1280', '4:5 · 1280×1600',
+    '16:9 · 1536×864', '9:16 · 864×1536',
+    '21:9 · 3360×1440',
+    '1:1 · 2048×2048', '16:9 · 2048×1152',
+    '9:16 · 1152×2048', '16:9 · 3840×2160', '9:16 · 2160×3840',
     '自定义尺寸',
 ]
 SIZE_VALUES = {
@@ -33,8 +40,16 @@ SIZE_VALUES = {
     '1:1 · 1024×1024': '1024x1024',
     '3:2 · 1536×1024': '1536x1024',
     '2:3 · 1024×1536': '1024x1536',
+    '4:3 · 1536×1152': '1536x1152',
+    '3:4 · 1152×1536': '1152x1536',
+    '5:4 · 1600×1280': '1600x1280',
+    '4:5 · 1280×1600': '1280x1600',
+    '16:9 · 1536×864': '1536x864',
+    '9:16 · 864×1536': '864x1536',
+    '21:9 · 3360×1440': '3360x1440',
     '1:1 · 2048×2048': '2048x2048',
     '16:9 · 2048×1152': '2048x1152',
+    '9:16 · 1152×2048': '1152x2048',
     '16:9 · 3840×2160': '3840x2160',
     '9:16 · 2160×3840': '2160x3840',
 }
@@ -46,18 +61,57 @@ GEMINI_RESOLUTIONS = ['1K', '2K', '4K', '8K']
 VIDEO_RESOLUTIONS = ['480p', '720p', '1080p', '4k']
 VIDEO_ASPECT_RATIOS = ['adaptive', '16:9', '9:16', '1:1', '4:3', '3:4', '21:9']
 EXTRA_IMAGE_INPUTS = tuple(f'image_{i}' for i in range(2, MAX_EDIT_IMAGES + 1))
+_SIZE_PATTERN = re.compile(r'(?P<width>\d{2,4})x(?P<height>\d{2,4})')
+_SIZE_MIN_PIXELS = 655_360
+_SIZE_MAX_PIXELS = 8_294_400
+_SIZE_MAX_SIDE = 3840
+
+
+def image_input_spec(index=1):
+    """Return an IMAGE socket that stays connectable in all ComfyUI frontends.
+
+    Newer frontends can expose a widget and a socket for the same input type.
+    Explicitly forcing these inputs to sockets avoids a loaded image being
+    treated as a widget and also makes the optional reference sockets usable.
+    """
+    label = '主图' if index == 1 else f'参考图 {index}'
+    return ('IMAGE', {
+        'forceInput': True,
+        'tooltip': f'{label}，可连接 LoadImage、ImageBatch 或其他 IMAGE 输出',
+    })
+
+
+def validate_size_value(value):
+    """Validate an API size and return its normalized WIDTHxHEIGHT form."""
+    match = _SIZE_PATTERN.fullmatch((value or '').strip())
+    if not match:
+        raise ValueError('尺寸必须是 WIDTHxHEIGHT，例如 1152x1536')
+    width = int(match.group('width'))
+    height = int(match.group('height'))
+    if width % 16 or height % 16:
+        raise ValueError('宽度和高度必须是 16 的倍数，例如 1152x1536')
+    if width > _SIZE_MAX_SIDE or height > _SIZE_MAX_SIDE:
+        raise ValueError('宽度和高度不能超过 3840')
+    pixels = width * height
+    if pixels < _SIZE_MIN_PIXELS or pixels > _SIZE_MAX_PIXELS:
+        raise ValueError('图片总像素必须在 655360 到 8294400 之间')
+    ratio = max(width / height, height / width)
+    if ratio > 3:
+        raise ValueError('宽高比例必须在 1:3 到 3:1 之间')
+    return f'{width}x{height}'
 
 
 def resolve_size(size, size_custom):
     if size == '自定义尺寸':
         custom = (size_custom or '').strip()
-        if not re.fullmatch(r'\d{2,4}x\d{2,4}', custom):
+        if not _SIZE_PATTERN.fullmatch(custom):
             raise ValueError('已选择「自定义尺寸」，请在 size_custom 填写 WIDTHxHEIGHT，例如 1200x1200')
-        return custom
+        return validate_size_value(custom)
     if size in SIZE_VALUES:
-        return SIZE_VALUES[size]
+        value = SIZE_VALUES[size]
+        return value if value == 'auto' else validate_size_value(value)
     if size in set(SIZE_VALUES.values()):
-        return size
+        return size if size == 'auto' else validate_size_value(size)
     raise ValueError('不支持的 size 选项，请从下拉框选择尺寸或使用自定义尺寸')
 
 
@@ -243,8 +297,11 @@ class Edit(Generate):
     @classmethod
     def INPUT_TYPES(cls):
         fields = super().INPUT_TYPES()
-        fields['required']['image'] = ('IMAGE',)
-        fields['optional'] = {name: ('IMAGE',) for name in EXTRA_IMAGE_INPUTS}
+        fields['required']['image'] = image_input_spec()
+        fields['optional'] = {
+            name: image_input_spec(index)
+            for index, name in enumerate(EXTRA_IMAGE_INPUTS, start=2)
+        }
         return fields
 
     def run(self, config, model, prompt, image, size='1:1 · 1024×1024', size_custom='', quality='auto',
@@ -279,7 +336,8 @@ class GeminiGenerate(Base):
 
     def run(self, config, model, prompt, aspect_ratio='1:1', resolution='1K'):
         images = self.client(config).gemini_images(
-            self.check_model(model), prompt, aspect_ratio=aspect_ratio, resolution=resolution)
+            self.check_model(model), prompt,
+            aspect_ratio=aspect_ratio, resolution=resolution)
         return (tensor_batch(images),)
 
 
@@ -289,8 +347,11 @@ class GeminiEdit(GeminiGenerate):
     @classmethod
     def INPUT_TYPES(cls):
         fields = super().INPUT_TYPES()
-        fields['required']['image'] = ('IMAGE',)
-        fields['optional'] = {name: ('IMAGE',) for name in EXTRA_IMAGE_INPUTS}
+        fields['required']['image'] = image_input_spec()
+        fields['optional'] = {
+            name: image_input_spec(index)
+            for index, name in enumerate(EXTRA_IMAGE_INPUTS, start=2)
+        }
         return fields
 
     def run(self, config, model, prompt, image, aspect_ratio='1:1', resolution='1K',
