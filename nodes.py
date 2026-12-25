@@ -230,6 +230,36 @@ def tensor_batch(items):
     return torch.cat([tensor(item) for item in items], dim=0)
 
 
+def _image_preview_items(items):
+    """Save temporary PNG previews for ComfyUI's history and node output panel."""
+    try:
+        import folder_paths
+        from PIL import Image, ImageOps
+    except ImportError:
+        # Unit tests and lightweight API imports may not provide ComfyUI modules.
+        return []
+    temp_dir = Path(folder_paths.get_temp_directory())
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    previews = []
+    for index, data in enumerate(items):
+        filename = f'DongAI_{uuid4().hex}_{index:02d}.png'
+        path = temp_dir / filename
+        with Image.open(BytesIO(data)) as source:
+            image = ImageOps.exif_transpose(source).convert('RGB')
+            image.save(path, format='PNG')
+        previews.append({'filename': filename, 'subfolder': '', 'type': 'temp'})
+    return previews
+
+
+def image_output(items):
+    """Return an IMAGE batch and a ComfyUI preview for API image bytes."""
+    images = tensor_batch(items)
+    return {
+        'ui': {'images': _image_preview_items(items)},
+        'result': (images,),
+    }
+
+
 def _image_frame_to_png(frame):
     from PIL import Image
     buf = BytesIO()
@@ -263,6 +293,7 @@ def parse_reference_urls(value):
 class Generate(Base):
     title = '文生图'
     RETURN_TYPES = ('IMAGE',)
+    OUTPUT_NODE = True
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -288,7 +319,7 @@ class Generate(Base):
             'response_format': response_format,
         }
         images = self.client(config).images(self.check_model(model), prompt, **params)
-        return (tensor_batch(images),)
+        return image_output(images)
 
 
 class Edit(Generate):
@@ -315,12 +346,13 @@ class Edit(Generate):
             image, (extra_images.get(name) for name in EXTRA_IMAGE_INPUTS))
         images = self.client(config).images(self.check_model(model), prompt,
                                            png=pngs, **params)
-        return (tensor_batch(images),)
+        return image_output(images)
 
 
 class GeminiGenerate(Base):
     title = 'Gemini 文生图'
     RETURN_TYPES = ('IMAGE',)
+    OUTPUT_NODE = True
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -338,7 +370,7 @@ class GeminiGenerate(Base):
         images = self.client(config).gemini_images(
             self.check_model(model), prompt,
             aspect_ratio=aspect_ratio, resolution=resolution)
-        return (tensor_batch(images),)
+        return image_output(images)
 
 
 class GeminiEdit(GeminiGenerate):
@@ -361,7 +393,7 @@ class GeminiEdit(GeminiGenerate):
         images = self.client(config).gemini_images(
             self.check_model(model), prompt, png=pngs,
             aspect_ratio=aspect_ratio, resolution=resolution)
-        return (tensor_batch(images),)
+        return image_output(images)
 
 
 class Video(Base):
@@ -417,7 +449,16 @@ class Video(Base):
         except (OSError, RuntimeError):
             return {'ui': {'text': [f'任务 {task} 已完成，下载失败，请用视频链接手动保存，勿重复提交。\n{url}']},
                     'result': (task, url, '')}
-        return {'ui': {'text': [f'{task}\n{path}']}, 'result': (task, url, str(path))}
+        preview = {
+            'filename': path.name,
+            'subfolder': '',
+            'type': 'output',
+            'format': 'video/mp4',
+        }
+        return {
+            'ui': {'text': [f'{task}\n{path}'], 'gifs': [preview]},
+            'result': (task, url, str(path)),
+        }
 
 
 class Animate(Video):

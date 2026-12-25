@@ -45,6 +45,12 @@ git clone https://github.com/No-one616/ComfyUI-Dongai.git ComfyUI-DongAI
 - 多图可以组成一个 IMAGE 批次，也可以连接 `image_2` 到 `image_16`，最多 16 张参考图。
 - `size` 支持 1:1、3:2、2:3、4:3、3:4、4:5、5:4、16:9、9:16、21:9 等常见比例。自定义宽高必须是 16 的倍数。
 
+### 输出结果
+
+- `response_format` 只控制接口请求格式。插件会解码 `b64_json`，也会下载 `url` 指向的图片，然后通过 ComfyUI 的 `IMAGE` 输出。
+- 把图片节点的 `图像` 输出连接到 `Preview Image` 或 `Save Image`。综合工作流已经连接保存节点。
+- 视频节点会把结果下载到 `ComfyUI/output/DongAI_*.mp4`，并在任务结果和 ComfyUI 历史中提供播放入口。
+
 ### 视频节点
 
 - `image_url` 用作图生视频的首帧，必须是公网 HTTPS 地址。
@@ -85,3 +91,4 @@ git clone https://github.com/No-one616/ComfyUI-Dongai.git ComfyUI-DongAI
 | 2026-12-24 | v0.7.0 | 图像编辑支持多图参考，并增加常见比例和 16 倍数尺寸校验。 |
 | 2026-12-24 | 文档 | 简化安装、使用和排错说明。 |
 | 2026-12-24 | v0.7.0 | 明确文生图使用 generations，图生图使用 edits，并支持提示词与多图参考。 |
+| 2026-12-24 | v0.7.0 | 增加图片预览和视频播放结果，自动处理 base64、图片 URL 与 MP4 文件。 |

@@ -25,10 +25,10 @@
       },
       "showAdvanced": null,
       "widgets_values": [
-        "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）。不需要参考素材时直接运行。\n4. 多参考生视频：`reference_images` 填写参考图片 URL，`reference_videos` 填写参考视频 URL，均为一行一个公网 HTTPS 地址。两类可以同时填写；顺序对应提示词中的图片1、图片2… / 视频1、视频2…。Seedance 2.0 系列最多 9 张参考图、3 个参考视频；Seedance 2.5 最多 30 张参考图、10 个参考视频。插件以 `reference_image` / `reference_video` 角色发送素材。\n5. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录。\n"
+        "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）。不需要参考素材时直接运行。\n4. 多参考生视频：`reference_images` 填写参考图片 URL，`reference_videos` 填写参考视频 URL，均为一行一个公网 HTTPS 地址。两类可以同时填写；顺序对应提示词中的图片1、图片2… / 视频1、视频2…。Seedance 2.0 系列最多 9 张参考图、3 个参考视频；Seedance 2.5 最多 30 张参考图、10 个参考视频。插件以 `reference_image` / `reference_video` 角色发送素材。\n5. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录，历史记录中可以直接播放。\n"
       ],
       "widgets_values_named": {
-        "text": "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）后运行。\n4. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录。"
+        "text": "## DongAI 文生视频工作流\n\n1. 确认已安装 ComfyUI-DongAI 插件并完全重启 ComfyUI。\n2. 在「DongAI · API 配置」填写 `base_url` 和 `api_key`，下方节点会自动加载模型列表。\n3. 在「文生视频」节点从模型下拉框选择模型，设置 `duration`（时长，秒；`-1` 表示由模型自动选择）、`resolution`（分辨率，选项随模型变化，如 2.0/2.5 支持范围不同）与 `aspect_ratio`（画面比例：adaptive、16:9、9:16、1:1、4:3、3:4、21:9）后运行。\n4. 任务完成后节点内会显示任务 ID、视频链接与本地路径，MP4 保存到 ComfyUI 输出目录，历史记录中可以直接播放。"
       },
       "title": "DongAI 使用说明"
     },
